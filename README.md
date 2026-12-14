@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# Bookd
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Chicago's live performer network: artists and venues find each other, post openings, and book gigs.
 
-Currently, two official plugins are available:
+This web app is a port of the Bookd Figma Make prototype to **React + Vite + Tailwind CSS v4**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check and production build into dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+In dev mode the sign-up screen shows **Dev preview** shortcuts that jump straight into the individual or venue workspace without creating an account. They are hidden in production builds.
+
+## What's here
+
+- `src/components/BookdApp.tsx`: the whole app (sign up / sign in, passkey verification, Discover, My gigs, Messages, Network, Community, Profile, public venue page, and the venue workspace with event builder, drafts, announcements and messages).
+- `src/index.css`: design tokens and component styles carried over from the prototype.
+- `src/lib/auth.ts`: account and session handling.
+
+## Not production-ready yet
+
+The Figma prototype ran on a Next.js + Payload CMS server. This app has **no backend yet**:
+
+- Accounts and sessions are kept in the browser's `localStorage` (`src/lib/auth.ts`). Passwords are salted and hashed, but this is a stand-in, not real auth.
+- Passkey verification shows the real device prompt (Face ID, Touch ID, Android biometrics) but the credential is not checked by a server.
+- Venues, performers, gigs, messages and posts are sample data in `BookdApp.tsx`.
+- Performer and venue photos load from Unsplash.
+
+Swapping `authApi` for real API calls is the main step toward a live product.
