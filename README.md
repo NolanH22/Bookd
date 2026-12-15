@@ -6,11 +6,13 @@ This web app is a port of the Bookd Figma Make prototype to **React + Vite + Tai
 
 ## Getting started
 
+Needs Node.js 18.18 or newer (tested on Node 20.12). Works on older macOS versions too.
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check and production build into dist/
-npm run lint
+npm run lint     # type-check
 ```
 
 In dev mode the sign-up screen shows **Dev preview** shortcuts that jump straight into the individual or venue workspace without creating an account. They are hidden in production builds.
